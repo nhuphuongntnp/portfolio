@@ -1,0 +1,33 @@
+---
+import type { EducationItem } from '../types/portfolio';
+
+interface Props {
+  education: EducationItem[];
+}
+
+const { education } = Astro.props;
+---
+
+<section id="hoc-van" class="card-surface p-6 sm:p-8">
+  <div class="mb-6">
+    <h2 class="text-xl sm:text-2xl font-bold text-slate-900">Học vấn</h2>
+    <p class="text-sm text-slate-500 mt-1">Nền tảng đào tạo & chứng chỉ</p>
+  </div>
+
+  <div class="space-y-4">
+    {
+      education.map((item) => (
+        <div class="rounded-2xl bg-canvas p-5 border border-slate-200/60 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
+          <div>
+            <h3 class="text-base font-semibold text-slate-900">{item.degree}</h3>
+            <p class="text-sm font-medium text-accent">{item.school}</p>
+            {item.note && <p class="text-xs text-slate-500 mt-1">{item.note}</p>}
+          </div>
+          <span class="text-xs font-medium text-slate-500 bg-white px-3 py-1 rounded-full border border-slate-200 w-fit">
+            {item.period}
+          </span>
+        </div>
+      ))
+    }
+  </div>
+</section>

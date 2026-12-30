@@ -1,0 +1,62 @@
+{
+  "initials": "[DRAFT] PM",
+  "name": "[DRAFT - tự điền tên thật]",
+  "subtitle": "Performance Marketing Portfolio",
+  "tagline": "PERFORMANCE MARKETER (GOOGLE ADS AFFILIATE — RSA & DSA)",
+  "greeting": "Xin chào!",
+  "coreSkillsLine": "Google Ads • RSA & DSA • Affiliate Marketing • Offline Conversion Tracking",
+  "bio": "Triển khai và tối ưu chiến dịch Google Ads affiliate cho mảng du lịch, vé sự kiện và thương mại điện tử; tập trung phân tách intent, kiểm soát policy/brand safety và theo dõi hiệu quả qua offline conversion & ROAS.",
+  "avatarPlaceholder": "[DRAFT - tự điền đường dẫn ảnh thật nếu có]",
+  "contact": {
+    "email": "[DRAFT - tự điền]",
+    "phone": "[không hiển thị / DRAFT]",
+    "location": "[DRAFT - tự điền]",
+    "linkedin": "[DRAFT - tự điền]"
+  },
+  "skills": [
+    {
+      "category": "Paid Search & Affiliate",
+      "items": [
+        "Google Ads (RSA & DSA)",
+        "Affiliate Marketing (Travel, Ticketing, E-commerce)",
+        "Phân tách Search Intent & Policy/Brand Safety"
+      ]
+    },
+    {
+      "category": "Tracking & Optimization",
+      "items": [
+        "Offline Conversion Tracking",
+        "Chuyển dịch Bidding (Max Clicks → Max Conversions)",
+        "Negative Keyword (Broad/Phrase/Exact) & Search Term Tracking"
+      ]
+    },
+    {
+      "category": "Reporting & Reconciliation",
+      "items": [
+        "Đối soát chi phí (kèm phí 2%), đơn hàng, hoa hồng & ROAS",
+        "Google Sheets Reporting",
+        "Kiểm soát giới hạn ký tự/byte & đa thị trường"
+      ]
+    }
+  ],
+  "experience": [
+    {
+      "role": "Performance / Affiliate Marketing",
+      "company": "Google Ads RSA & DSA — Travel, Ticketing, E-commerce",
+      "period": "[DRAFT - tự điền]",
+      "highlights": [
+        "Triển khai chiến dịch Google Ads affiliate đa thị trường cho mảng du lịch, vé sự kiện và thương mại điện tử.",
+        "Phân tách nhóm quảng cáo theo intent, giữ copy trung tính và kiểm soát policy/brand safety.",
+        "Theo dõi hiệu quả qua offline conversion, tối ưu bộ từ khóa phủ định và đối soát ROAS trên Google Sheets."
+      ]
+    }
+  ],
+  "education": [
+    {
+      "degree": "[DRAFT - tự điền chuyên ngành]",
+      "school": "[DRAFT - tự điền trường]",
+      "period": "[DRAFT - tự điền thời gian]",
+      "note": "[DRAFT - ghi chú thêm nếu có]"
+    }
+  ]
+}

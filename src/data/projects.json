@@ -1,0 +1,110 @@
+[
+  {
+    "id": "travel-affiliate",
+    "shortLabel": "Travel Affiliate (RSA & DSA)",
+    "title": "Travel Affiliate Campaigns (RSA & DSA)",
+    "role": "Performance Marketer",
+    "period": "[DRAFT - tự điền thời gian]",
+    "summary": "Triển khai đa thị trường (Đông Nam Á, Đông Bắc Á, Bắc Mỹ, châu Âu, Úc; cộng đồng nói tiếng Hoa) cho các nền tảng du lịch (cookie 7–30 ngày).",
+    "tags": [
+      "Google Ads",
+      "RSA & DSA",
+      "Travel Affiliate",
+      "Multi-market"
+    ],
+    "metrics": [
+      {
+        "label": "Cookie Window",
+        "value": "7–30 ngày"
+      },
+      {
+        "label": "ROAS / Kết quả",
+        "value": "[DRAFT - điền số liệu thực tế]"
+      }
+    ],
+    "actions": [
+      "Tách nhóm quảng cáo theo intent.",
+      "Giữ copy trung tính không gắn tên nền tảng/đối thủ.",
+      "Kiểm soát giới hạn ký tự/byte theo từng thị trường."
+    ]
+  },
+  {
+    "id": "event-ticketing",
+    "shortLabel": "Event Ticketing Affiliate",
+    "title": "Event Ticketing Affiliate Campaigns",
+    "role": "Performance Marketer",
+    "period": "[DRAFT - tự điền thời gian]",
+    "summary": "Chiến dịch vé sự kiện tại Anh, Mỹ, Canada và Tây/Trung Âu (cookie 4–7 ngày).",
+    "tags": [
+      "Google Ads",
+      "RSA",
+      "Event Ticketing",
+      "Negative Keywords"
+    ],
+    "metrics": [
+      {
+        "label": "Cookie Window",
+        "value": "4–7 ngày"
+      },
+      {
+        "label": "Kết quả",
+        "value": "[DRAFT - điền số liệu thực tế]"
+      }
+    ],
+    "actions": [
+      "Tối ưu RSA đa biến thể.",
+      "Lọc từ khóa phủ định để kiểm soát chất lượng traffic."
+    ]
+  },
+  {
+    "id": "ecommerce-dsa-oct",
+    "shortLabel": "E-commerce DSA & OCT",
+    "title": "E-commerce DSA & Offline Conversion Tracking",
+    "role": "Performance Marketer",
+    "period": "[DRAFT - tự điền thời gian]",
+    "summary": "Chiến dịch DSA thương mại điện tử (cookie 14 ngày), tập trung tối ưu chuyển đổi ngoại tuyến giá trị cao và đối soát hiệu quả tài chính.",
+    "tags": [
+      "DSA",
+      "Offline Conversion",
+      "E-commerce",
+      "Google Sheets"
+    ],
+    "metrics": [
+      {
+        "label": "Cookie Window",
+        "value": "14 ngày"
+      },
+      {
+        "label": "ROAS / Hoa hồng",
+        "value": "[DRAFT - điền số liệu thực tế]"
+      }
+    ],
+    "actions": [
+      "Chuyển dịch bidding từ tối đa hóa click sang tối đa hóa chuyển đổi dựa trên lọc chuyển đổi ngoại tuyến giá trị cao.",
+      "Đối soát chi phí (kèm phí 2%), đơn hàng, hoa hồng và ROAS trên Google Sheets."
+    ]
+  },
+  {
+    "id": "negative-keyword-system",
+    "shortLabel": "Negative Keyword & Search Term",
+    "title": "Negative Keyword & Search Term Tracking System",
+    "role": "Performance Marketer",
+    "period": "[DRAFT - tự điền thời gian]",
+    "summary": "Chuẩn hóa bộ từ khóa phủ định (broad/phrase/exact) và quy trình theo dõi search term tạo chuyển đổi.",
+    "tags": [
+      "Negative Keywords",
+      "Search Term Tracking",
+      "Reporting"
+    ],
+    "metrics": [
+      {
+        "label": "Kết quả",
+        "value": "[DRAFT - điền số liệu thực tế]"
+      }
+    ],
+    "actions": [
+      "Rà soát biến thể và lỗi chính tả của search term.",
+      "Đồng bộ báo cáo theo dõi search term tạo chuyển đổi."
+    ]
+  }
+]

@@ -1,0 +1,70 @@
+---
+import type { ProjectItem } from '../types/portfolio';
+
+interface Props {
+  projects: ProjectItem[];
+}
+
+const { projects } = Astro.props;
+---
+
+<section id="du-an" class="card-surface p-6 sm:p-8">
+  <div class="mb-6">
+    <h2 class="text-xl sm:text-2xl font-bold text-slate-900">Dự án (Case Studies)</h2>
+    <p class="text-sm text-slate-500 mt-1">Chiến dịch tiêu biểu & kết quả đo lường</p>
+  </div>
+
+  <div class="space-y-6">
+    {
+      projects.map((project) => (
+        <article
+          id={project.id}
+          class="rounded-2xl bg-canvas p-5 sm:p-6 border border-slate-200/60 scroll-mt-28"
+        >
+          <div class="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-2 mb-3">
+            <div>
+              <h3 class="text-lg font-bold text-slate-900">{project.title}</h3>
+              <p class="text-xs sm:text-sm text-slate-500 mt-0.5">
+                {project.role} • {project.period}
+              </p>
+            </div>
+            <div class="flex flex-wrap gap-1.5">
+              {project.tags.map((tag) => (
+                <span class="px-2.5 py-1 rounded-full bg-white border border-slate-200 text-xs font-medium text-slate-700">
+                  {tag}
+                </span>
+              ))}
+            </div>
+          </div>
+
+          <p class="text-sm text-slate-600 leading-relaxed mb-4">{project.summary}</p>
+
+          <div class="grid grid-cols-2 sm:grid-cols-3 gap-3 mb-4">
+            {project.metrics.map((metric) => (
+              <div class="rounded-xl bg-white p-3 border border-slate-200/70">
+                <div class="text-xs text-slate-500">{metric.label}</div>
+                <div class="text-base sm:text-lg font-bold text-accent mt-0.5">
+                  {metric.value}
+                </div>
+              </div>
+            ))}
+          </div>
+
+          <div>
+            <h4 class="text-xs font-semibold uppercase tracking-wider text-slate-500 mb-2">
+              Hành động triển khai
+            </h4>
+            <ul class="space-y-1.5 text-sm text-slate-600">
+              {project.actions.map((action) => (
+                <li class="flex items-start gap-2">
+                  <span class="w-1.5 h-1.5 rounded-full bg-accent mt-2 shrink-0" />
+                  <span>{action}</span>
+                </li>
+              ))}
+            </ul>
+          </div>
+        </article>
+      ))
+    }
+  </div>
+</section>

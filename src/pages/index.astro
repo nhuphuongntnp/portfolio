@@ -1,0 +1,36 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Header from '../components/Header.astro';
+import QuickJump from '../components/QuickJump.astro';
+import HeroCard from '../components/HeroCard.astro';
+import SkillsSection from '../components/SkillsSection.astro';
+import ExperienceSection from '../components/ExperienceSection.astro';
+import ProjectsSection from '../components/ProjectsSection.astro';
+import EducationSection from '../components/EducationSection.astro';
+import ContactSection from '../components/ContactSection.astro';
+
+import profileData from '../data/profile.json';
+import projectsData from '../data/projects.json';
+import type { ProfileData, ProjectItem } from '../types/portfolio';
+
+const profile = profileData as ProfileData;
+const projects = projectsData as ProjectItem[];
+---
+
+<Layout title={`${profile.name} — ${profile.subtitle}`} description={profile.bio}>
+  <Header profile={profile} />
+  <QuickJump projects={projects} />
+
+  <main class="max-w-5xl w-full mx-auto px-4 sm:px-6 py-8 space-y-6 flex-1">
+    <HeroCard profile={profile} />
+    <SkillsSection skills={profile.skills} />
+    <ExperienceSection experience={profile.experience} />
+    <ProjectsSection projects={projects} />
+    <EducationSection education={profile.education} />
+    <ContactSection profile={profile} />
+  </main>
+
+  <footer class="max-w-5xl w-full mx-auto px-4 sm:px-6 py-6 text-center text-xs text-slate-400">
+    {profile.name} • {profile.subtitle}
+  </footer>
+</Layout>

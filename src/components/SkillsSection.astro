@@ -1,0 +1,34 @@
+---
+import type { SkillGroup } from '../types/portfolio';
+
+interface Props {
+  skills: SkillGroup[];
+}
+
+const { skills } = Astro.props;
+---
+
+<section id="nang-luc" class="card-surface p-6 sm:p-8">
+  <div class="mb-6">
+    <h2 class="text-xl sm:text-2xl font-bold text-slate-900">Năng lực</h2>
+    <p class="text-sm text-slate-500 mt-1">Kỹ năng chuyên môn & công cụ triển khai</p>
+  </div>
+
+  <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
+    {
+      skills.map((group) => (
+        <div class="rounded-2xl bg-canvas p-5 border border-slate-200/60">
+          <h3 class="text-sm font-semibold text-accent mb-3">{group.category}</h3>
+          <ul class="space-y-2 text-sm text-slate-700">
+            {group.items.map((item) => (
+              <li class="flex items-start gap-2">
+                <span class="w-1.5 h-1.5 rounded-full bg-accent mt-2 shrink-0" />
+                <span>{item}</span>
+              </li>
+            ))}
+          </ul>
+        </div>
+      ))
+    }
+  </div>
+</section>

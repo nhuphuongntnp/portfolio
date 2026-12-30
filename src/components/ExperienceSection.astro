@@ -1,0 +1,42 @@
+---
+import type { ExperienceItem } from '../types/portfolio';
+
+interface Props {
+  experience: ExperienceItem[];
+}
+
+const { experience } = Astro.props;
+---
+
+<section id="kinh-nghiem" class="card-surface p-6 sm:p-8">
+  <div class="mb-6">
+    <h2 class="text-xl sm:text-2xl font-bold text-slate-900">Kinh nghiệm</h2>
+    <p class="text-sm text-slate-500 mt-1">Quá trình làm việc & đóng góp thực tế</p>
+  </div>
+
+  <div class="space-y-5">
+    {
+      experience.map((item) => (
+        <div class="rounded-2xl bg-canvas p-5 border border-slate-200/60">
+          <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-1 mb-3">
+            <div>
+              <h3 class="text-base font-semibold text-slate-900">{item.role}</h3>
+              <p class="text-sm font-medium text-accent">{item.company}</p>
+            </div>
+            <span class="text-xs font-medium text-slate-500 bg-white px-3 py-1 rounded-full border border-slate-200 w-fit">
+              {item.period}
+            </span>
+          </div>
+          <ul class="space-y-1.5 text-sm text-slate-600">
+            {item.highlights.map((highlight) => (
+              <li class="flex items-start gap-2">
+                <span class="w-1.5 h-1.5 rounded-full bg-slate-400 mt-2 shrink-0" />
+                <span>{highlight}</span>
+              </li>
+            ))}
+          </ul>
+        </div>
+      ))
+    }
+  </div>
+</section>

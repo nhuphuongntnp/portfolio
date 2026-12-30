@@ -150,8 +150,7 @@ export const POST: APIRoute = async ({ request }) => {
       });
       const changedFiles = (statusOut as string)
         .split(/\r?\n/)
-        .map((line: string) => line.trim())
-        .filter(Boolean)
+        .filter((line: string) => line.trim().length > 0)
         .map((line: string) => line.slice(3).trim());
 
       if (changedFiles.length === 0) {

@@ -109,8 +109,7 @@ function localEditorApiPlugin() {
             const { stdout: statusOut } = await execAsync('git status --porcelain', { cwd, env });
             const changedFiles = statusOut
               .split(/\r?\n/)
-              .map((line) => line.trim())
-              .filter(Boolean)
+              .filter((line) => line.trim().length > 0)
               .map((line) => line.slice(3).trim());
 
             if (changedFiles.length === 0) {

@@ -1,0 +1,110 @@
+---
+import Layout from '../layouts/Layout.astro';
+import profileData from '../data/profile.json';
+import projectsData from '../data/projects.json';
+
+export function getStaticPaths() {
+  const env = (globalThis as { process?: { env?: Record<string, string | undefined> } }).process?.env;
+  if (import.meta.env.DEV && env?.ENABLE_LOCAL_EDITOR === 'true') {
+    return [{ params: { local_edit: 'edit' } }];
+  }
+  return [];
+}
+
+const env = (globalThis as { process?: { env?: Record<string, string | undefined> } }).process?.env;
+const isLocalEditorEnabled =
+  import.meta.env.DEV && env?.ENABLE_LOCAL_EDITOR === 'true';
+---
+
+{
+  isLocalEditorEnabled && (
+    <Layout title="Chỉnh sửa nội dung (Local)">
+      <main class="max-w-4xl w-full mx-auto px-4 sm:px-6 py-8 space-y-6">
+        <div class="flex items-center justify-between">
+          <div>
+            <h1 class="text-2xl font-bold text-slate-900">Chỉnh sửa nội dung (Local)</h1>
+            <p class="text-sm text-slate-500 mt-1">
+              Chỉnh sửa trực tiếp <code>src/data/profile.json</code> và <code>src/data/projects.json</code>
+            </p>
+          </div>
+          <a
+            href="/"
+            class="px-4 py-2 rounded-full bg-white border border-slate-200 text-sm font-medium text-slate-700 hover:border-accent hover:text-accent transition-colors"
+          >
+            ← Quay lại Portfolio
+          </a>
+        </div>
+
+        <section class="card-surface p-6 space-y-4">
+          <div>
+            <label for="profile-json" class="block text-sm font-semibold text-slate-800 mb-2">
+              profile.json
+            </label>
+            <textarea
+              id="profile-json"
+              rows={16}
+              class="w-full rounded-xl border border-slate-200 bg-canvas p-3 font-mono text-xs text-slate-800 focus:outline-none focus:border-accent"
+            >{JSON.stringify(profileData, null, 2)}</textarea>
+          </div>
+
+          <div>
+            <label for="projects-json" class="block text-sm font-semibold text-slate-800 mb-2">
+              projects.json
+            </label>
+            <textarea
+              id="projects-json"
+              rows={16}
+              class="w-full rounded-xl border border-slate-200 bg-canvas p-3 font-mono text-xs text-slate-800 focus:outline-none focus:border-accent"
+            >{JSON.stringify(projectsData, null, 2)}</textarea>
+          </div>
+
+          <div class="flex items-center gap-3">
+            <button
+              id="save-btn"
+              type="button"
+              class="px-5 py-2.5 rounded-full bg-accent text-white text-sm font-semibold hover:bg-accent-hover transition-colors"
+            >
+              Lưu thay đổi
+            </button>
+            <span id="save-status" class="text-sm text-slate-600"></span>
+          </div>
+        </section>
+      </main>
+
+      <script>
+        const saveBtn = document.getElementById('save-btn');
+        const statusEl = document.getElementById('save-status');
+        const profileEl = document.getElementById('profile-json') as HTMLTextAreaElement | null;
+        const projectsEl = document.getElementById('projects-json') as HTMLTextAreaElement | null;
+
+        saveBtn?.addEventListener('click', async () => {
+          if (!profileEl || !projectsEl || !statusEl) return;
+          statusEl.textContent = 'Đang lưu...';
+          statusEl.className = 'text-sm text-slate-500';
+
+          try {
+            const profile = JSON.parse(profileEl.value);
+            const projects = JSON.parse(projectsEl.value);
+
+            const res = await fetch('/api/local-save', {
+              method: 'POST',
+              headers: { 'Content-Type': 'application/json' },
+              body: JSON.stringify({ profile, projects }),
+            });
+
+            const data = await res.json();
+            if (!res.ok) {
+              throw new Error(data.error || 'Lưu thất bại');
+            }
+
+            statusEl.textContent = 'Đã lưu thành công!';
+            statusEl.className = 'text-sm font-medium text-emerald-600';
+          } catch (err) {
+            statusEl.textContent = err instanceof Error ? err.message : 'JSON không hợp lệ';
+            statusEl.className = 'text-sm font-medium text-red-600';
+          }
+        });
+      </script>
+    </Layout>
+  )
+}

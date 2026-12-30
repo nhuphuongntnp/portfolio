@@ -1,0 +1,16 @@
+---
+const env = (globalThis as { process?: { env?: Record<string, string | undefined> } }).process?.env;
+const isLocalEditorEnabled =
+  import.meta.env.DEV && env?.ENABLE_LOCAL_EDITOR === 'true';
+---
+
+{
+  isLocalEditorEnabled && (
+    <a
+      href="/edit"
+      class="fixed bottom-5 right-5 z-50 px-4 py-2.5 rounded-full bg-accent text-white text-xs font-semibold shadow-lg hover:bg-accent-hover transition-colors"
+    >
+      Chỉnh sửa (Local)
+    </a>
+  )
+}

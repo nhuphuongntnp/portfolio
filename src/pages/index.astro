@@ -8,6 +8,7 @@ import ExperienceSection from '../components/ExperienceSection.astro';
 import ProjectsSection from '../components/ProjectsSection.astro';
 import EducationSection from '../components/EducationSection.astro';
 import ContactSection from '../components/ContactSection.astro';
+import LocalEditButton from '../components/LocalEditButton.astro';
 
 import profileData from '../data/profile.json';
 import projectsData from '../data/projects.json';
@@ -33,4 +34,5 @@ const projects = projectsData as ProjectItem[];
   <footer class="max-w-5xl w-full mx-auto px-4 sm:px-6 py-6 text-center text-xs text-slate-400">
     {profile.name} • {profile.subtitle}
   </footer>
+  <LocalEditButton />
 </Layout>

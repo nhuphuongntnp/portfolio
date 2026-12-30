@@ -20,15 +20,15 @@ const { profile } = Astro.props;
     <div class="flex flex-wrap gap-3">
       <div class="px-4 py-2.5 rounded-2xl bg-canvas border border-slate-200/70 text-sm">
         <span class="text-xs text-slate-500 block">Email</span>
-        <span class="font-medium text-slate-800">{profile.contact.email}</span>
+        <span class="font-medium text-slate-800" data-edit-path="profile.contact.email">{profile.contact.email}</span>
       </div>
       <div class="px-4 py-2.5 rounded-2xl bg-canvas border border-slate-200/70 text-sm">
         <span class="text-xs text-slate-500 block">Điện thoại</span>
-        <span class="font-medium text-slate-800">{profile.contact.phone}</span>
+        <span class="font-medium text-slate-800" data-edit-path="profile.contact.phone">{profile.contact.phone}</span>
       </div>
       <div class="px-4 py-2.5 rounded-2xl bg-canvas border border-slate-200/70 text-sm">
         <span class="text-xs text-slate-500 block">LinkedIn</span>
-        <span class="font-medium text-slate-800">{profile.contact.linkedin}</span>
+        <span class="font-medium text-slate-800" data-edit-path="profile.contact.linkedin">{profile.contact.linkedin}</span>
       </div>
     </div>
   </div>

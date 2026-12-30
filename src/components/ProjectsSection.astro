@@ -14,36 +14,37 @@ const { projects } = Astro.props;
     <p class="text-sm text-slate-500 mt-1">Chiến dịch tiêu biểu & kết quả đo lường</p>
   </div>
 
-  <div class="space-y-6">
+  <div class="space-y-6" data-edit-list="projects">
     {
-      projects.map((project) => (
+      projects.map((project, pi) => (
         <article
           id={project.id}
+          data-edit-item={pi}
           class="rounded-2xl bg-canvas p-5 sm:p-6 border border-slate-200/60 scroll-mt-28"
         >
           <div class="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-2 mb-3">
             <div>
-              <h3 class="text-lg font-bold text-slate-900">{project.title}</h3>
+              <h3 class="text-lg font-bold text-slate-900" data-edit-path={`projects.${pi}.title`}>{project.title}</h3>
               <p class="text-xs sm:text-sm text-slate-500 mt-0.5">
-                {project.role} • {project.period}
+                <span data-edit-path={`projects.${pi}.role`}>{project.role}</span> • <span data-edit-path={`projects.${pi}.period`}>{project.period}</span>
               </p>
             </div>
-            <div class="flex flex-wrap gap-1.5">
-              {project.tags.map((tag) => (
-                <span class="px-2.5 py-1 rounded-full bg-white border border-slate-200 text-xs font-medium text-slate-700">
+            <div class="flex flex-wrap gap-1.5" data-edit-array={`projects.${pi}.tags`}>
+              {project.tags.map((tag, ti) => (
+                <span class="px-2.5 py-1 rounded-full bg-white border border-slate-200 text-xs font-medium text-slate-700" data-edit-path={`projects.${pi}.tags.${ti}`}>
                   {tag}
                 </span>
               ))}
             </div>
           </div>
 
-          <p class="text-sm text-slate-600 leading-relaxed mb-4">{project.summary}</p>
+          <p class="text-sm text-slate-600 leading-relaxed mb-4" data-edit-path={`projects.${pi}.summary`}>{project.summary}</p>
 
           <div class="grid grid-cols-2 sm:grid-cols-3 gap-3 mb-4">
-            {project.metrics.map((metric) => (
+            {project.metrics.map((metric, mi) => (
               <div class="rounded-xl bg-white p-3 border border-slate-200/70">
-                <div class="text-xs text-slate-500">{metric.label}</div>
-                <div class="text-base sm:text-lg font-bold text-accent mt-0.5">
+                <div class="text-xs text-slate-500" data-edit-path={`projects.${pi}.metrics.${mi}.label`}>{metric.label}</div>
+                <div class="text-base sm:text-lg font-bold text-accent mt-0.5" data-edit-path={`projects.${pi}.metrics.${mi}.value`}>
                   {metric.value}
                 </div>
               </div>
@@ -54,10 +55,11 @@ const { projects } = Astro.props;
             <h4 class="text-xs font-semibold uppercase tracking-wider text-slate-500 mb-2">
               Hành động triển khai
             </h4>
-            <ul class="space-y-1.5 text-sm text-slate-600">
-              {project.actions.map((action) => (
+            <ul class="space-y-1.5 text-sm text-slate-600" data-edit-array={`projects.${pi}.actions`}>
+              {project.actions.map((action, ai) => (
                 <li class="flex items-start gap-2">
                   <span class="w-1.5 h-1.5 rounded-full bg-accent mt-2 shrink-0" />
+                  <span data-edit-path={`projects.${pi}.actions.${ai}`}>{action}</span>
                   <span>{action}</span>
                 </li>
               ))}

@@ -14,16 +14,16 @@ const { education } = Astro.props;
     <p class="text-sm text-slate-500 mt-1">Nền tảng đào tạo & chứng chỉ</p>
   </div>
 
-  <div class="space-y-4">
+  <div class="space-y-4" data-edit-list="profile.education">
     {
-      education.map((item) => (
-        <div class="rounded-2xl bg-canvas p-5 border border-slate-200/60 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
+      education.map((item, di) => (
+        <div class="rounded-2xl bg-canvas p-5 border border-slate-200/60 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2" data-edit-item={di}>
           <div>
-            <h3 class="text-base font-semibold text-slate-900">{item.degree}</h3>
-            <p class="text-sm font-medium text-accent">{item.school}</p>
-            {item.note && <p class="text-xs text-slate-500 mt-1">{item.note}</p>}
+            <h3 class="text-base font-semibold text-slate-900" data-edit-path={`profile.education.${di}.degree`}>{item.degree}</h3>
+            <p class="text-sm font-medium text-accent" data-edit-path={`profile.education.${di}.school`}>{item.school}</p>
+            {item.note && <p class="text-xs text-slate-500 mt-1" data-edit-path={`profile.education.${di}.note`}>{item.note}</p>}
           </div>
-          <span class="text-xs font-medium text-slate-500 bg-white px-3 py-1 rounded-full border border-slate-200 w-fit">
+          <span class="text-xs font-medium text-slate-500 bg-white px-3 py-1 rounded-full border border-slate-200 w-fit" data-edit-path={`profile.education.${di}.period`}>
             {item.period}
           </span>
         </div>
